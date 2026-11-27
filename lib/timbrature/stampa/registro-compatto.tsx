@@ -110,6 +110,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0.25,
     borderBottomColor: BORDO,
   },
+  // Sabato lavorato: riga in grassetto su fondo grigio chiaro per farla
+  // risaltare. Grigio neutro e non tinta: resta visibile anche in B/N.
+  rigaEvidenziata: { fontFamily: "Helvetica-Bold", backgroundColor: "#ececec" },
   cella: { textAlign: "center" },
 
   // Larghezze: sommano a 100%. wData è stretta (basta «01 Lun», mese/anno
@@ -190,7 +193,11 @@ function Riga({ r }: { r: DatiStampa["righe"][number] }) {
   const colore = r.weekend ? { color: ROSSO } : undefined
 
   return (
-    <View style={styles.riga} wrap={false}>
+    // Il grassetto sulla View si eredita su tutti i Text della riga.
+    <View
+      style={[styles.riga, r.sabatoLavorato ? styles.rigaEvidenziata : {}]}
+      wrap={false}
+    >
       <Text style={[styles.wData, colore ?? {}]}>{dataBreve(data)}</Text>
       <Text style={[styles.cella, styles.wTR]}>
         {r.pernottamento ? "X" : ""}

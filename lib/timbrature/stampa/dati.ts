@@ -26,6 +26,10 @@ import { getGiornate, type Giornata } from "@/lib/timbrature/giornate"
 export type RigaStampa = Giornata &
   GiornataCalcolata & {
     weekend: boolean
+    // Sabato con ore registrate: i template stampano la riga in grassetto per
+    // farla risaltare (richiesta del cliente). «Lavorato» = totale corretto > 0,
+    // quindi un sabato con sole timbrature scartate o giustificato non conta.
+    sabatoLavorato: boolean
     revisionata: boolean
     // Giustificativo di assenza, già RISOLTO contro l'anagrafica: i template
     // non fanno lookup. Se la sigla non è più in catalogo, `descrizione`
@@ -125,20 +129,22 @@ export async function getDatiStampa(
   )
   const righe: RigaStampa[] = giornate.map((g) => {
     const sigla = giustificati.get(g.giorno) ?? null
+    const calcolati = calcolaCorretti(
+      g,
+      override.get(g.giorno),
+      regole,
+      orario,
+      sommaGiorno(rapportiniPerGiorno.get(g.giorno) ?? []),
+      // `oggi`: si vuole il default reale, esplicito solo per raggiungere il
+      // parametro successivo.
+      undefined,
+      sigla !== null
+    )
     return {
       ...g,
-      ...calcolaCorretti(
-        g,
-        override.get(g.giorno),
-        regole,
-        orario,
-        sommaGiorno(rapportiniPerGiorno.get(g.giorno) ?? []),
-        // `oggi`: si vuole il default reale, esplicito solo per raggiungere il
-        // parametro successivo.
-        undefined,
-        sigla !== null
-      ),
+      ...calcolati,
       weekend: isWeekend(g.giornoSettimana),
+      sabatoLavorato: g.giornoSettimana === 6 && calcolati.totale > 0,
       revisionata: revisionati.has(g.giorno),
       giustificativo: sigla
         ? { codice: sigla, descrizione: descrizioni.get(sigla) ?? sigla }

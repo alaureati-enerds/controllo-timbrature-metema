@@ -55,6 +55,16 @@ quindi sempre coerenti fra schermo e stampa, su entrambi i template.
 Ogni stampa è tracciata nell'**audit log** (evento `timbrature.stampa`, con
 dipendente, mese e template): è un export di dati sul personale.
 
+### Il sabato lavorato
+
+Su richiesta del cliente, la riga di un **sabato lavorato** è evidenziata in
+entrambi i template: **grassetto** su **fondo grigio chiaro** (neutro, così
+resta visibile anche in bianco e nero). «Lavorato» significa **totale corretto
+maggiore di zero**: un sabato giustificato, o con timbrature che non producono
+ore, resta normale. Il flag è calcolato una volta in `dati.ts`
+(`RigaStampa.sabatoLavorato`), i template si limitano ad applicare lo stile
+`rigaEvidenziata`.
+
 ### Le giornate giustificate
 
 Su una giornata coperta da un [giustificativo di assenza](calcolo-timbrature.md#i-giustificativi-di-assenza)
