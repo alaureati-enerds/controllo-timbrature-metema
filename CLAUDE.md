@@ -48,6 +48,25 @@ Guide di riferimento del progetto (cartella [`docs/`](docs/)):
 
 ---
 
+## Agent skills
+
+### Issue tracker
+
+Le issue vivono nelle GitHub Issues di `alaureati-enerds/controllo-timbrature-metema`
+(CLI `gh`). Vedi `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Etichette predefinite: `needs-triage`, `needs-info`, `ready-for-agent`,
+`ready-for-human`, `wontfix`. Vedi `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: un `GLOSSARY.md` e `docs/adr/` alla radice del repository. Vedi
+`docs/agents/domain.md`.
+
+---
+
 ## Linee guida UI
 
 Convenzioni vincolanti per ogni interfaccia del progetto. Servono a mantenere
